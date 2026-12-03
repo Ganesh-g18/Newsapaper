@@ -18,3 +18,8 @@ writeFileSync(new URL('../docs/site.html', import.meta.url), html);
 cpSync(new URL('../prototypes/', import.meta.url), new URL('../docs/prototypes/', import.meta.url), { recursive: true });
 writeFileSync(new URL('../docs/.nojekyll', import.meta.url), '');
 console.log('wrote docs/ for GitHub Pages');
+// Also publish from the repo root, for GitHub Pages set to 'main / (root)'.
+writeFileSync(new URL('../site.html', import.meta.url), html);
+writeFileSync(new URL('../index.html', import.meta.url), readFileSync(new URL('../docs/index.html', import.meta.url)));
+writeFileSync(new URL('../.nojekyll', import.meta.url), '');
+console.log('wrote root index.html + site.html');
