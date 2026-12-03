@@ -1,5 +1,5 @@
 // node build-public.mjs  ->  ../dist/epaper-public.html  (one file: CSS + JS + demo data inlined)
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, cpSync } from 'node:fs';
 const r = p => readFileSync(new URL(p, import.meta.url), 'utf8');
 const strip = s => s.split('\n').filter(l => !/^import .* from '.*';/.test(l) && !/\/\/ @admin\s*$/.test(l)).join('\n').replace(/^export (async function|function|const|let)/gm, '$1');
 const js = ['web/js/strings.js', 'web/js/lib.js', 'web/js/public.js', 'build/mock.js', 'web/js/app.js'].map(f => `/* ${f} */\n` + strip(r(f))).join('\n');
@@ -12,3 +12,9 @@ const html = r('web/index.html')
 mkdirSync(new URL('../dist/', import.meta.url), { recursive: true });
 writeFileSync(new URL('../dist/epaper-public.html', import.meta.url), html);
 console.log('wrote dist/epaper-public.html', (html.length / 1024).toFixed(0) + ' KB');
+// GitHub Pages: docs/site.html (public demo) + docs/prototypes (design directions). docs/index.html is the hand-written landing page.
+mkdirSync(new URL('../docs/', import.meta.url), { recursive: true });
+writeFileSync(new URL('../docs/site.html', import.meta.url), html);
+cpSync(new URL('../prototypes/', import.meta.url), new URL('../docs/prototypes/', import.meta.url), { recursive: true });
+writeFileSync(new URL('../docs/.nojekyll', import.meta.url), '');
+console.log('wrote docs/ for GitHub Pages');

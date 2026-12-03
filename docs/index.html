@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vishvambhara E-Paper — Client preview</title>
+<meta name="description" content="Clickable preview of the Vishvambhara Telugu daily e-paper platform">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Noto+Sans+Telugu:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 Inter,'Noto Sans Telugu',system-ui,sans-serif;background:#f3f4fa;color:#0e0f12}
+main{max-width:880px;margin:0 auto;padding:32px 16px 64px}
+h1{font-size:clamp(28px,6vw,44px);line-height:1.2;margin:8px 0}
+.tag{display:inline-block;background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;border-radius:999px;padding:2px 14px;font-size:13px;font-weight:600}
+.lead{color:#5b6070;max-width:60ch}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));margin:24px 0}
+a.c{display:block;background:#fff;border-radius:20px;padding:22px;text-decoration:none;color:inherit;box-shadow:0 1px 2px #0f172a14,0 4px 12px #0f172a0d;transition:transform .15s}
+a.c:hover{transform:translateY(-3px)}a.c b{font-size:19px;display:block;margin-bottom:4px}a.c small{color:#5b6070}
+a.c.p{background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff}a.c.p small{color:#ffffffcc}
+h2{margin:36px 0 8px;font-size:20px}li{margin:6px 0}code{background:#e8e9f3;padding:1px 6px;border-radius:6px}
+.note{background:#fff;border-radius:16px;padding:16px 20px;color:#5b6070}
+:focus-visible{outline:3px solid #4f46e5;outline-offset:2px}
+</style></head>
+<body><main>
+<span class="tag">Client preview</span>
+<h1>విశ్వంభర ఈ-పేపర్<br>Vishvambhara E-Paper</h1>
+<p class="lead">Digital edition platform for the Telugu daily. Everything below is clickable and works on phone and desktop. Sample content is generated for the demo.</p>
+<div class="grid">
+<a class="c p" href="site.html"><b>Public site →</b><small>The reader experience (Direction B). Home, page viewer with zoom and clip, archive, search, Telugu/English, dark mode.</small></a>
+<a class="c" href="prototypes/b-modern.html#/admin"><b>Admin panel preview</b><small>Dashboard, upload progress, page review with drag-reorder, publish / schedule / unpublish, audit log.</small></a>
+</div>
+<h2>Design directions reviewed</h2>
+<div class="grid">
+<a class="c" href="prototypes/a-broadsheet.html"><b>A · Classic Broadsheet</b><small>Traditional, serif, three-column pages.</small></a>
+<a class="c" href="prototypes/b-modern.html"><b>B · Modern Digital</b><small>Selected. Cards, bottom tabs, floating viewer toolbar.</small></a>
+<a class="c" href="prototypes/c-magazine.html"><b>C · Visual Magazine</b><small>Image-led, filmstrip, two-page spread, kanban admin.</small></a>
+</div>
+<h2>Things to try</h2>
+<ul>
+<li>Open the public site, tap <i>Read today's paper</i>, use the <b>scissors</b> to drag a clip, then download it.</li>
+<li>In the viewer use arrow keys (desktop) or swipe / pinch (phone).</li>
+<li>Switch language with the globe icon, theme with the moon icon.</li>
+<li>Archive: search by a date, a page number such as <code>7</code>, or a headline word.</li>
+</ul>
+<p class="note">This is a static preview with demo data. The real platform (PDF upload, automatic page splitting, publishing, user roles, audit log) is built in the <code>server/</code> folder of the repository and is not part of this hosted page.</p>
+</main></body></html>

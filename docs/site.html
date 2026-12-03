@@ -1,0 +1,795 @@
+<!doctype html>
+<html lang="te">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0b0c10" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<title>విశ్వంభర ఈ-పేపర్</title>
+<meta name="description" content="విశ్వంభర తెలుగు దినపత్రిక ఈ-పేపర్ · Vishvambhara Telugu daily e-paper">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;600;800&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>/* Structural styles for shared components. Each direction sets the :root variables and adds its own skin. */
+*{box-sizing:border-box}
+:root{--bg:#fff;--fg:#111;--muted:#5f5f5f;--line:#ddd;--accent:#0645ad;--accent-fg:#fff;--card:#fff;--radius:6px;--stage:#333;--fh:serif;--fb:system-ui,sans-serif;--sw:1.75;--hdr:0px}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.7 var(--fb)}
+html[lang=te] body{line-height:1.85}
+html[lang=te] h1,html[lang=te] h2,html[lang=te] h3{line-height:1.5}
+h1,h2,h3{font-family:var(--fh);margin:0}
+a{color:inherit}img{max-width:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.ic{stroke-width:var(--sw);flex:none}
+.sr{position:absolute;left:-9999px}
+.muted{color:var(--muted)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border:1px solid var(--line);border-radius:var(--radius);background:var(--card);text-decoration:none;min-height:40px}
+.btn-primary{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+.btn-ghost{border-color:transparent;background:transparent}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.seg button{border:0;background:transparent;padding:6px 14px}
+.seg [aria-pressed=true]{background:var(--accent);color:var(--accent-fg)}
+#toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,20px);background:#111;color:#fff;padding:10px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:.25s;z-index:99}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+.modal{position:fixed;inset:0;background:#0008;display:grid;place-items:center;z-index:90;padding:16px}
+.modal-b{position:relative;background:var(--card);color:var(--fg);border-radius:var(--radius);padding:24px;max-width:560px;max-height:90vh;overflow:auto;width:100%}
+.modal-x{position:absolute;top:8px;right:8px;border:0;background:none;padding:8px}
+.clip-prev{max-height:55vh;border:1px solid var(--line)}
+.share{list-style:none;padding:0;display:grid;gap:8px}.share a,.share button{display:block;padding:10px;border:1px solid var(--line);border-radius:var(--radius);background:none;text-align:center;text-decoration:none;width:100%}
+/* viewer */
+.vw{display:flex;flex-direction:column;height:calc(100dvh - var(--hdr));position:relative;background:var(--stage);color:#fff}
+.vw-bar{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:center;padding:6px 8px;background:var(--bar,#222)}
+.vw-g{display:flex;align-items:center;gap:2px}
+.vw-b{display:inline-flex;align-items:center;gap:6px;border:0;background:none;color:inherit;padding:8px;border-radius:var(--radius);min-width:40px;min-height:40px;justify-content:center}
+.vw-b:hover,.vw-b[aria-pressed=true]{background:#fff3}
+.vw-b span{font-size:13px}
+.vw-n{min-width:64px;text-align:center;font-variant-numeric:tabular-nums}
+.vw-hint{text-align:center;background:var(--accent);color:var(--accent-fg);padding:4px;font-size:14px}
+.vw-stage{flex:1;min-height:0;overflow:auto;touch-action:pan-x pan-y;display:flex}
+.vw-pages{margin:0 auto;display:flex;gap:4px;padding:12px;width:max-content;min-width:100%;justify-content:center;align-items:flex-start}
+.vw-pg{position:relative;flex:none;box-shadow:0 4px 24px #0008}
+.vw-pg img{display:block;height:auto;max-width:none;background:#fbf8f1}
+.vw-clip{position:absolute;inset:0;display:none;cursor:crosshair;touch-action:none}
+.clipping .vw-clip{display:block;outline:2px dashed var(--accent)}
+.vw-box{position:absolute;border:2px solid var(--accent);background:#fff3;pointer-events:none}
+.vw-thumbs{display:flex;gap:6px;overflow-x:auto;padding:6px 8px;background:var(--bar,#222)}
+.vw-th{flex:none;position:relative;border:2px solid transparent;padding:0;background:none;border-radius:3px}
+.vw-th img{display:block;width:44px;height:66px;object-fit:cover}
+.vw-th span{position:absolute;right:0;bottom:0;background:#000b;color:#fff;font-size:11px;padding:0 4px;line-height:1.4}
+.vw-th.on{border-color:var(--accent)}
+@media (max-width:640px){.vw-b span{display:none}.vw-bar{gap:0 4px}}
+/* calendar */
+.cal{max-width:340px;width:100%}
+.cal-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.cal-h button{border:0;background:none;padding:8px}
+.cal-g{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}
+.cal-w{font-size:12px;color:var(--muted)}
+.cal-d{border:1px solid transparent;background:none;aspect-ratio:1;border-radius:var(--radius);padding:0}
+.cal-d:disabled{color:var(--muted);opacity:.4;cursor:not-allowed;text-decoration:line-through}
+.cal-d.has{font-weight:700;border-color:var(--line)}
+.cal-d.now{box-shadow:inset 0 0 0 2px var(--accent)}
+.cal-d.on{background:var(--accent);color:var(--accent-fg)}
+/* archive */
+.ar-ctl{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:24px}
+.ar-ctl select,.ar-s{border:1px solid var(--line);border-radius:var(--radius);background:var(--card);padding:8px 12px;min-height:40px}
+.ar-s{display:flex;gap:8px;align-items:center;flex:1;min-width:200px}.ar-s input{border:0;background:none;flex:1;outline:0;min-width:0}
+.ar-more{text-align:center}
+/* admin shared */
+.chip{display:inline-block;padding:2px 10px;border-radius:999px;font-size:13px;line-height:1.6;background:#e5e7eb;color:#1f2937;white-space:nowrap}
+.chip[data-s=uploaded]{background:#dbeafe;color:#1e3a8a}.chip[data-s=processing]{background:#fef3c7;color:#78350f}.chip[data-s=ready]{background:#ccfbf1;color:#115e59}
+.chip[data-s=scheduled]{background:#ede9fe;color:#4c1d95}.chip[data-s=published]{background:#dcfce7;color:#14532d}
+.up{display:grid;justify-items:center;gap:4px;border:2px dashed var(--line);border-radius:var(--radius);padding:28px 16px;text-align:center;cursor:pointer}
+.up small{color:var(--muted)}
+.up-p{list-style:none;padding:0}.up-p li{padding:2px 0 2px 22px;color:var(--muted);position:relative}
+.up-p li.cur{color:var(--fg);font-weight:700}.up-p li.done{color:var(--fg)}.up-p li.done::before{content:"✓";position:absolute;left:0;color:#15803d}.up-p li.cur::before{content:"…";position:absolute;left:2px}
+.rv-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:center}
+.rv-top h2{display:inline;margin-right:12px}
+.rv-act{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.rv-sch{display:inline-flex;gap:4px}
+.rv-sch input{border:1px solid var(--line);border-radius:var(--radius);padding:4px 8px;background:var(--card)}
+.rv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px;margin:16px 0}
+.rv-c{margin:0;border:1px solid var(--line);border-radius:var(--radius);background:var(--card);overflow:hidden;cursor:grab}
+.rv-img{aspect-ratio:2/3;overflow:hidden;display:grid;place-items:center;background:#e5e0d3}
+.rv-img img{width:100%;height:100%;object-fit:contain;transition:transform .2s;pointer-events:none}
+.rv-c figcaption{display:flex;justify-content:space-between;align-items:center;padding:4px 8px}
+.rv-c button{border:0;background:none;padding:6px}
+.audit{list-style:none;padding:0;margin:0}.audit li{padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}.audit time{color:var(--muted);margin-right:8px}
+/* static + forms */
+.static,.sg{max-width:720px;margin:0 auto;padding:32px 16px}
+.form{display:grid;gap:12px}.form label{display:grid;gap:4px}
+.form input,.form textarea{border:1px solid var(--line);border-radius:var(--radius);padding:8px 12px;background:var(--card)}
+/* style guide */
+.sg h2{margin:32px 0 12px;font-size:20px}
+.sg-sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
+.sg-sw i{display:block;height:56px;border:1px solid var(--line);border-radius:4px}.sg-sw code{display:block;font-size:13px;color:var(--muted)}
+.sg-f p{margin:0 0 16px;font-size:22px}.sg-f small{font:13px var(--fb);color:var(--muted)}
+.sg-sp div{display:flex;align-items:center;gap:12px;font-size:13px}.sg-sp i{height:12px;background:var(--accent);display:block}
+.sg-ic{display:flex;gap:16px;flex-wrap:wrap}
+@media print{header,footer,.vw-bar,.vw-thumbs,nav{display:none!important}.vw{height:auto;background:#fff}}
+
+:root{--bg:#fff;--fg:#0e0f12;--muted:#5b6070;--line:#e6e8ee;--accent:#4f46e5;--accent-fg:#fff;--card:#fff;--radius:16px;--stage:#0e0f12;--bar:#1b1d24;--fh:'Inter','Noto Sans Telugu',sans-serif;--fb:'Inter','Noto Sans Telugu',sans-serif;--sw:2;--soft:#f4f5f9}
+[data-theme=dark]{--bg:#0e0f12;--fg:#f2f3f7;--muted:#a3a8b8;--line:#272a33;--accent:#8b85ff;--accent-fg:#0e0f12;--card:#171920;--soft:#171920}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:16px;height:60px}
+.brand{font:800 22px var(--fh);text-decoration:none;color:var(--accent)}
+.top nav{display:flex;gap:4px;flex:1}.top nav a{padding:8px 14px;border-radius:999px;text-decoration:none;font-weight:600;color:var(--muted)}
+.top nav a[aria-current]{background:var(--soft);color:var(--fg)}
+.ib{border:0;background:none;padding:8px;border-radius:999px;display:inline-flex;align-items:center;gap:4px;text-decoration:none}.ib:hover{background:var(--soft)}
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:32px;align-items:center;margin:32px 0;background:var(--soft);border-radius:28px;padding:32px}
+.hero h2{font-size:clamp(28px,5vw,44px);font-weight:800;margin:8px 0}
+.pill{display:inline-block;background:var(--accent);color:var(--accent-fg);padding:2px 12px;border-radius:999px;font-size:13px;font-weight:700}
+.hero img{width:100%;max-height:520px;object-fit:cover;object-position:top;border-radius:16px;box-shadow:0 20px 50px #0003}
+.hero .btn{padding:12px 24px;font-weight:700;border-radius:999px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:16px}
+.grid a{text-decoration:none;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--card);transition:transform .15s}.grid a:hover{transform:translateY(-3px)}
+.grid img{display:block;width:100%;aspect-ratio:2/3;object-fit:cover;object-position:top}
+.grid span{display:block;padding:8px 12px;font-weight:600}
+.sec{display:flex;justify-content:space-between;align-items:center;margin:32px 0 16px}.sec h2{font-size:22px}
+.pop{position:absolute;z-index:30;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:0 12px 40px #0003}
+footer{border-top:1px solid var(--line);margin:48px 0 0;padding:24px 0 96px;color:var(--muted);font-size:14px;text-align:center}
+footer a{margin:0 8px}
+.tabs{display:none}
+/* archive card rows */
+.ar-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.ar-row{display:flex;gap:12px;text-decoration:none;border:1px solid var(--line);border-radius:var(--radius);padding:12px;background:var(--card)}
+.ar-row img{width:56px;aspect-ratio:2/3;object-fit:cover;object-position:top;border-radius:8px}
+/* viewer: edge-to-edge, floating pill toolbar that hides on scroll */
+.vtop{position:absolute;z-index:5;top:0;left:0;right:0;display:flex;align-items:center;gap:8px;padding:8px 12px;color:#fff;background:linear-gradient(#000a,transparent);transition:transform .25s}
+.vtop span{flex:1;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.vtop a,.vtop button{color:#fff;text-decoration:none;border:0;background:none;padding:8px}
+.vwrap{position:relative}
+.vwrap .vw-bar{position:absolute;z-index:5;left:50%;bottom:84px;transform:translateX(-50%);border-radius:999px;background:#1b1d24ee;backdrop-filter:blur(10px);padding:4px 10px;width:max-content;max-width:calc(100% - 16px);transition:transform .25s,opacity .25s}
+.vwrap .vw-bar.hide{transform:translate(-50%,140px);opacity:0}.vtop.hide{transform:translateY(-100%)}
+.vwrap .vw-stage{padding-top:48px}
+.vwrap .vw-pg{border-radius:4px;overflow:hidden}
+.vw-th img{border-radius:6px}
+/* admin: sidebar + cards */
+.adm{display:grid;grid-template-columns:240px 1fr;min-height:100vh;background:var(--soft)}
+.side{background:var(--card);border-right:1px solid var(--line);padding:20px 12px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100vh}
+.side .brand{padding:0 12px 16px;display:block}.side a{display:flex;gap:12px;align-items:center;padding:10px 12px;border-radius:12px;text-decoration:none;font-weight:600;color:var(--muted)}
+.side a[aria-current]{background:var(--accent);color:var(--accent-fg)}.side .sp{flex:1}
+.adm main{padding:24px;min-width:0}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:16px}
+.stat{padding:16px}.stat small{color:var(--muted)}.stat strong{display:block;font-size:30px;font-weight:800;line-height:1.4}
+.panel{padding:20px;margin-bottom:16px;min-width:0}.panel h2{font-size:18px;margin-bottom:12px}
+.cols{display:grid;grid-template-columns:1.4fr 1fr;gap:16px}
+.week{display:flex;gap:8px;overflow-x:auto}
+.day{flex:1;min-width:92px;border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}.day b{display:block;font-size:20px}.day a{font-size:13px}
+.bars{display:flex;align-items:flex-end;gap:10px;height:120px}.bars div{flex:1;background:var(--accent);border-radius:8px 8px 0 0;position:relative;opacity:.85}.bars small{position:absolute;bottom:-22px;left:0;right:0;text-align:center;color:var(--muted)}
+.rv-c{border-radius:14px}
+@media (max-width:820px){
+ .top nav,.top .hide-m{display:none}.hero{grid-template-columns:1fr;padding:20px;border-radius:20px}.hero img{max-height:380px}
+ .tabs{display:flex;position:fixed;z-index:25;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);padding:6px 0 max(6px,env(safe-area-inset-bottom))}
+ .tabs a{flex:1;display:grid;justify-items:center;text-decoration:none;font-size:12px;color:var(--muted);padding:4px}.tabs a[aria-current]{color:var(--accent)}
+ .adm{grid-template-columns:1fr}.side{position:static;height:auto;flex-direction:row;overflow-x:auto;padding:8px}.side .brand,.side .sp{display:none}.side a{white-space:nowrap}
+ .cards{grid-template-columns:1fr 1fr}.cols{grid-template-columns:1fr}
+ .vwrap .vw-bar{bottom:76px}
+}
+
+/* web app additions */
+.tbl{width:100%;border-collapse:collapse;font-size:15px}.tbl th{text-align:left;color:var(--muted);font-weight:600;padding:8px;border-bottom:1px solid var(--line)}.tbl td{padding:8px;border-bottom:1px solid var(--line);vertical-align:middle}
+.tblw{overflow-x:auto}
+.bulk{display:flex;gap:8px;align-items:center;margin-bottom:8px;flex-wrap:wrap}
+.login{max-width:380px;margin:12vh auto;padding:24px}
+.login h1{margin-bottom:16px}
+.empty{text-align:center;padding:96px 16px;color:var(--muted)}
+.form select,.form input[type=date],.form input[type=datetime-local]{border:1px solid var(--line);border-radius:var(--radius);padding:8px 12px;background:var(--card)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.err{color:#b91c1c}
+.btn-danger{color:#b91c1c;border-color:#fca5a5}
+.hero img{min-height:200px;background:var(--soft)}
+.ar-row img,.grid img{background:var(--soft)}
+.prog{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin:8px 0}.prog i{display:block;height:100%;background:var(--accent);transition:width .3s}
+.pagebody p{margin:0 0 1em}
+[data-theme=dark] .chip{filter:brightness(.9)}
+@media (max-width:820px){.row2{grid-template-columns:1fr}}
+
+/* UI refresh: modern, mobile-first. Loaded after app.css, so it overrides. */
+:root{--accent:#4f46e5;--accent2:#7c3aed;--grad:linear-gradient(135deg,var(--accent),var(--accent2));--radius:18px;--soft:#f3f4fa;--sh1:0 1px 2px #0f172a14,0 4px 12px #0f172a0d;--sh2:0 8px 30px #0f172a22;--safe-b:env(safe-area-inset-bottom,0px);--tab-h:64px}
+[data-theme=dark]{--bg:#0b0c10;--card:#15171e;--soft:#15171e;--line:#262a35;--sh1:0 1px 2px #0008;--sh2:0 8px 30px #000a;--accent:#8b85ff;--accent2:#b18cff}
+[data-theme=dark] .btn-primary{color:#0b0c10}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{-webkit-tap-highlight-color:transparent;overscroll-behavior-y:none}
+#app>*{animation:rise .28s ease backwards}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}}
+.btn,.ib,.vw-b,.tabs a{transition:transform .12s,background .15s,box-shadow .15s}
+.btn:active,.ib:active,.vw-b:active{transform:scale(.96)}
+.btn{min-height:44px;border-radius:999px;padding:8px 18px;font-weight:600;box-shadow:var(--sh1)}
+.btn-primary{background:var(--grad);border:0}
+.btn-ghost,.seg button{box-shadow:none}
+.ib{min-width:44px;min-height:44px;justify-content:center}
+select,input,textarea{font-size:16px} /* stops iOS zoom-on-focus */
+
+/* top bar */
+.top{background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:saturate(1.6) blur(16px);border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
+.top .wrap{height:64px}
+.brand{display:inline-flex;align-items:center;gap:10px;color:var(--fg);font-weight:800;letter-spacing:-.01em}
+.brand::before{content:"వి";display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:var(--grad);color:#fff;font:800 18px/1 'Noto Sans Telugu',sans-serif}
+.top nav a{min-height:40px;display:inline-flex;align-items:center}
+
+/* home */
+.hero{background:radial-gradient(120% 140% at 0% 0%,color-mix(in srgb,var(--accent) 16%,var(--soft)),var(--soft) 60%);border:1px solid var(--line);border-radius:28px;box-shadow:var(--sh1);overflow:hidden}
+.hero img{box-shadow:var(--sh2);transform:rotate(1.2deg);transition:transform .3s}.hero a:hover img{transform:rotate(0) scale(1.01)}
+.pill{background:var(--grad);box-shadow:0 4px 14px #4f46e555}
+.dstrip{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;padding:4px 2px 12px;margin:0 -16px;padding-inline:16px;scrollbar-width:none}
+.dstrip::-webkit-scrollbar{display:none}
+.dchip{flex:none;scroll-snap-align:start;display:grid;justify-items:center;min-width:64px;padding:10px 8px;border:1px solid var(--line);border-radius:16px;background:var(--card);text-decoration:none;box-shadow:var(--sh1)}
+.dchip small{color:var(--muted);text-transform:uppercase;font-size:11px;letter-spacing:.06em}.dchip b{font-size:20px;line-height:1.3}
+.dchip.on{background:var(--grad);color:#fff;border-color:transparent}.dchip.on small{color:#ffffffcc}
+.grid{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
+.grid a{position:relative;border-radius:16px;box-shadow:var(--sh1)}
+.grid a:hover{box-shadow:var(--sh2)}
+.grid span{position:absolute;left:8px;bottom:8px;padding:0 12px;border-radius:999px;background:#000b;color:#fff;font-size:13px;backdrop-filter:blur(6px)}
+.sec h2{font-size:clamp(20px,3vw,26px);letter-spacing:-.01em}
+.pop{border-radius:20px;box-shadow:var(--sh2)}
+.cal-d{min-height:40px}.cal-d.on{background:var(--grad)}
+.ar-row,.ar-s,.ar-ctl select{border-radius:16px}.ar-row{box-shadow:var(--sh1)}
+.ar-row img{width:60px}
+.seg{border-radius:999px;background:var(--card)}.seg button{min-height:40px}.seg [aria-pressed=true]{background:var(--grad)}
+.static{max-width:680px}.static h1{font-size:clamp(28px,5vw,40px);margin-bottom:16px}
+
+/* skeleton */
+.skel{background:linear-gradient(90deg,var(--soft) 25%,color-mix(in srgb,var(--line) 70%,var(--soft)) 50%,var(--soft) 75%);background-size:200% 100%;animation:shim 1.2s infinite;border-radius:var(--radius)}
+@keyframes shim{to{background-position:-200% 0}}
+.skel-wrap{max-width:1100px;margin:0 auto;padding:16px}.skel-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px}.skel-grid .skel{aspect-ratio:2/3}
+
+/* modal -> bottom sheet on phones */
+.modal{backdrop-filter:blur(4px)}
+.modal-b{border-radius:24px;box-shadow:var(--sh2);animation:rise .2s ease backwards}
+.modal-x{min-width:44px;min-height:44px}
+.sheet-list{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.sheet-list button{display:flex;align-items:center;gap:14px;width:100%;min-height:52px;padding:0 14px;border:0;border-radius:14px;background:var(--soft);font-weight:600;text-align:left}
+.share li a,.share li button{min-height:48px;border-radius:14px;display:grid;place-items:center}
+
+/* viewer */
+.vwrap{background:var(--stage)}
+.vtop{padding:6px 8px;padding-top:max(6px,env(safe-area-inset-top))}
+.vprog{position:absolute;z-index:6;top:0;left:0;height:3px;background:var(--grad);transition:width .25s;width:0}
+.vwrap .vw-bar{border-radius:999px;box-shadow:var(--sh2);border:1px solid #ffffff1f;bottom:calc(86px + var(--safe-b))}
+.vw-b{min-width:44px;min-height:44px}.vw-more,.sm-only{display:none}
+.vw-thumbs{padding-bottom:calc(8px + var(--safe-b));scrollbar-width:none}
+.vw-th{border-radius:6px}.vw-th img{border-radius:4px}
+
+/* admin */
+.adm{background:var(--soft)}
+.side{background:var(--card)}
+.side a{min-height:44px}
+.card{box-shadow:var(--sh1);border-radius:20px}
+.stat strong{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat strong .chip{-webkit-text-fill-color:initial}
+.chip{font-weight:600}
+.rv-c{border-radius:16px;box-shadow:var(--sh1)}.rv-c button{min-width:40px;min-height:40px}
+.up{border-radius:20px;background:var(--soft);transition:border-color .15s,background .15s}.up:hover{border-color:var(--accent)}
+.login{border-radius:24px;box-shadow:var(--sh2)}
+
+/* tablet */
+@media (max-width:1000px){.cards{grid-template-columns:repeat(2,1fr)}}
+
+/* phones & small tablets */
+@media (max-width:820px){
+  body{padding-bottom:calc(var(--tab-h) + var(--safe-b))}
+  body:has(.vwrap){padding-bottom:0}
+  .wrap{padding-inline:16px}.top .wrap{height:56px;gap:4px}.brand{margin-right:auto;font-size:19px}.brand::before{width:30px;height:30px;font-size:16px}
+  .hero{padding:18px;border-radius:24px;gap:16px;margin:16px 0}.hero h2{font-size:30px}.hero .btn-primary{width:100%;justify-content:center}.hero p .btn{width:100%;justify-content:center;margin-top:8px}.hero img{transform:none}
+  .grid{grid-template-columns:repeat(2,1fr);gap:12px}
+  .tabs{height:calc(var(--tab-h) + var(--safe-b));padding-bottom:var(--safe-b);background:color-mix(in srgb,var(--card) 86%,transparent);backdrop-filter:saturate(1.6) blur(16px)}
+  .tabs a{font-size:11px;font-weight:600;gap:2px;border-radius:14px;margin:6px 4px;min-height:48px}.tabs a[aria-current]{background:color-mix(in srgb,var(--accent) 14%,transparent)}
+  footer{padding-bottom:24px}
+  .pop{left:16px;right:16px;margin-top:8px}.cal{max-width:none}
+  .ar-ctl>*{flex:1 1 140px}.ar-s{flex-basis:100%}
+  .modal{align-items:end;padding:0}.modal-b{max-width:none;border-radius:24px 24px 0 0;padding:20px 20px calc(24px + var(--safe-b));animation:slideup .25s ease backwards}
+  .modal-b::before{content:"";display:block;width:40px;height:4px;border-radius:2px;background:var(--line);margin:-8px auto 12px}
+  @keyframes slideup{from{transform:translateY(100%)}}
+
+  /* viewer: compact floating toolbar, everything else in the More sheet */
+  .vwrap .vw-bar{left:8px;right:8px;transform:none;width:auto;max-width:none;justify-content:space-between;flex-wrap:nowrap;padding:2px 6px;bottom:calc(84px + var(--safe-b))}
+  .vwrap .vw-bar.hide{transform:translateY(160px)}
+  .vw-bar .vw-g{gap:0}.sm-hide,.vw-g.sm-hide{display:none!important}.vw-more,.sm-only{display:inline-flex}
+  .vw-th img{width:40px;height:60px}
+
+  /* admin: bottom nav + card tables */
+  .adm{display:block}.adm main{padding:16px 12px}
+  .side{position:fixed;z-index:25;bottom:0;left:0;right:0;top:auto;height:calc(var(--tab-h) + var(--safe-b));flex-direction:row;justify-content:space-around;gap:0;padding:4px 4px var(--safe-b);border-top:1px solid var(--line);border-right:0;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(16px);overflow:hidden}
+  .side a{flex:1;flex-direction:column;justify-content:center;gap:2px;font-size:11px;padding:4px 2px;text-align:center;border-radius:14px;line-height:1.2}
+  .side .brand,.side .sp,.side small{display:none}.side a[aria-current]{background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent)}
+  .rv-top{align-items:flex-start}.rv-top h2{display:block;font-size:20px;margin-bottom:6px}.rv-act{width:100%}.rv-act>.btn,.rv-sch{flex:1 1 140px}.rv-sch input{min-width:0;flex:1}
+  .rv-grid{grid-template-columns:repeat(2,1fr);gap:12px}
+  .tbl.rsp thead{display:none}.tbl.rsp,.tbl.rsp tbody{display:block}
+  .tbl.rsp tr{display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px;padding:12px;margin-bottom:10px;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+  .tbl.rsp td{border:0;padding:2px 0}.tbl.rsp td[data-l]::before{content:attr(data-l) ": ";color:var(--muted);font-size:13px}
+  .cards{gap:10px}.stat strong{font-size:24px}.panel{padding:16px}
+  .week{margin:0 -4px;padding-bottom:4px}
+}
+@media (max-width:820px){.hide-m{display:none!important}}
+@media (max-width:380px){.vw-bar .vw-b{min-width:38px;padding:6px}.hero h2{font-size:26px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body><div id="app"></div><noscript>JavaScript is required to read the e-paper.</noscript>
+<script>// Mock data. 'Today' is fixed so the prototypes always look the same.
+window.TODAY = '2026-12-03';
+window.HEADS = {
+  te: ['ముఖ్యమంత్రి కీలక ప్రకటన', 'హైదరాబాద్‌లో భారీ వర్షాలు', 'రాష్ట్ర బడ్జెట్‌కు ఆమోదం', 'క్రీడలు: భారత్ ఘన విజయం', 'సినిమా: కొత్త చిత్రం విడుదల', 'రైతులకు శుభవార్త', 'విద్యా రంగంలో సంస్కరణలు', 'అంతర్జాతీయ శిఖరాగ్ర సమావేశం', 'చలికాలం ఆరోగ్య జాగ్రత్తలు', 'సెన్సెక్స్ రికార్డు స్థాయికి'],
+  en: ['Chief Minister makes key announcement', 'Heavy rains lash Hyderabad', 'State budget approved', 'Sports: India win convincingly', 'Cinema: new film released', 'Good news for farmers', 'Reforms in education sector', 'International summit begins', 'Winter health precautions', 'Sensex hits record high']
+};
+const pad = n => String(n).padStart(2, '0');
+window.isoOf = (y, m, d) => `${y}-${pad(m + 1)}-${pad(d)}`;
+const hash = s => [...s].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
+const rnd = seed => () => (seed = (seed * 1664525 + 1013904223) % 4294967296) / 4294967296;
+
+// Published editions: ~14 months back from today, with a gap every 9th day (no edition).
+window.EDS = {};
+for (let i = 0; i < 420; i++) {
+  const x = new Date(2026, 11, 3 - i);
+  if (i % 9 === 5) continue;
+  const d = isoOf(x.getFullYear(), x.getMonth(), x.getDate());
+  EDS[d] = { n: i === 0 ? 12 : 8 + (hash(d) % 17) };
+}
+// Admin-only editions (not public): drive dashboard, kanban and review.
+window.ADM = [
+  { d: '2026-12-06', s: 'uploaded', n: 0 },
+  { d: '2026-12-05', s: 'processing', n: 24, p: 62 },
+  { d: '2026-12-04', s: 'ready', n: 16 }
+];
+window.countOf = d => EDS[d]?.n ?? ADM.find(a => a.d === d)?.n ?? 12;
+window.headline = (d, p, l) => HEADS[l][(hash(d) + p) % HEADS.te.length];
+
+// Fake newspaper page as an SVG data URI (1000x1500). Real build serves WebP from the CDN.
+window.pageSrc = (d, p) => {
+  const r = rnd(hash(d) + p * 977), x = new Date(d + 'T00:00:00');
+  const MON = ['జనవరి', 'ఫిబ్రవరి', 'మార్చి', 'ఏప్రిల్', 'మే', 'జూన్', 'జూలై', 'ఆగస్టు', 'సెప్టెంబర్', 'అక్టోబర్', 'నవంబర్', 'డిసెంబర్'];
+  const F = "font-family=\"Noto Serif Telugu,Nirmala UI,Gautami,serif\"";
+  let s = `<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500"><rect width="1000" height="1500" fill="#fbf8f1"/>`;
+  let top;
+  if (p === 1) {
+    s += `<text x="500" y="105" text-anchor="middle" ${F} font-weight="900" font-size="96" fill="#8b1e1e">విశ్వంభర</text>
+<rect x="40" y="130" width="920" height="3" fill="#111"/><text x="40" y="162" ${F} font-size="22" fill="#111">${x.getDate()} ${MON[x.getMonth()]} ${x.getFullYear()}</text><text x="960" y="162" text-anchor="end" ${F} font-size="22" fill="#111">తెలుగు దినపత్రిక</text><rect x="40" y="176" width="920" height="1.5" fill="#111"/>`;
+    top = 200;
+  } else {
+    s += `<text x="40" y="52" ${F} font-weight="700" font-size="24" fill="#8b1e1e">విశ్వంభర</text><text x="960" y="52" text-anchor="end" ${F} font-size="22" fill="#111">పేజీ ${p}</text><rect x="40" y="68" width="920" height="2" fill="#111"/>`;
+    top = 92;
+  }
+  s += `<text x="40" y="${top + 62}" ${F} font-weight="900" font-size="60" fill="#111" textLength="920" lengthAdjust="spacingAndGlyphs">${HEADS.te[(hash(d) + p) % 10]}</text>`;
+  top += 90;
+  s += `<rect x="40" y="${top}" width="920" height="1.5" fill="#111"/>`;
+  top += 18;
+  for (let c = 0; c < 4; c++) {
+    const cx = 40 + c * 235;
+    let y = top;
+    while (y < 1440) {
+      if (r() < 0.28) {
+        const h = 120 + r() * 120;
+        s += `<rect x="${cx}" y="${y}" width="215" height="${h}" fill="#cfc8b8"/><path d="M${cx} ${y}l215 ${h}M${cx + 215} ${y}L${cx} ${y + h}" stroke="#b7ae9a" stroke-width="2"/>`;
+        y += h + 14;
+      }
+      s += `<rect x="${cx}" y="${y}" width="${150 + r() * 65}" height="16" fill="#111"/>`;
+      y += 28;
+      const lines = 5 + Math.floor(r() * 9);
+      for (let l = 0; l < lines && y < 1440; l++, y += 11) s += `<rect x="${cx}" y="${y}" width="${l === lines - 1 ? 80 + r() * 100 : 215}" height="5" fill="#777"/>`;
+      y += 16;
+    }
+    if (c < 3) s += `<rect x="${cx + 225}" y="${top}" width="1" height="${1440 - top}" fill="#aaa"/>`;
+  }
+  return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(s + '</svg>');
+};
+</script>
+<script type="module">/* web/js/strings.js */
+// All UI strings live here (te = Telugu default, en = English). Fallback order: lang -> en -> key.
+const STR = {
+  te: {
+    site: 'విశ్వంభర', tagline: 'తెలుగు దినపత్రిక · ఈ-పేపర్', daily: 'డైలీ',
+    home: 'హోమ్', archives: 'ఆర్కైవ్స్', about: 'మా గురించి', contact: 'సంప్రదించండి', privacy: 'గోప్యతా విధానం', terms: 'నిబంధనలు',
+    readToday: 'నేటి పేపర్ చదవండి', today: 'నేటి సంచిక', allPages: 'అన్ని పేజీలు', page: 'పేజీ', pages: 'పేజీలు',
+    pickDate: 'తేదీ ఎంచుకోండి', search: 'శోధన', searchPh: 'తేదీ, పేజీ సంఖ్య లేదా పదం…', latest: 'తాజా సంచికలు',
+    dlPdf: 'పీడీఎఫ్ డౌన్‌లోడ్', dlPage: 'ఈ పేజీ డౌన్‌లోడ్', share: 'షేర్', print: 'ప్రింట్',
+    clip: 'క్లిప్', clipHint: 'పేజీపై దీర్ఘచతురస్రం గీయండి', clipSave: 'చిత్రం డౌన్‌లోడ్',
+    prev: 'మునుపటి', next: 'తరువాత', zoomIn: 'పెద్దది', zoomOut: 'చిన్నది', fitW: 'వెడల్పుకు', fitS: 'స్క్రీన్‌కు',
+    copyLink: 'లింక్ కాపీ', copied: 'లింక్ కాపీ అయింది', close: 'మూసివేయి',
+    rights: '© 2026 విశ్వంభర. అన్ని హక్కులు ప్రత్యేకించబడ్డాయి.', powered: 'పవర్డ్ బై న్యూస్‌టెక్', follow: 'అనుసరించండి',
+    noEd: 'ఈ తేదీకి సంచిక లేదు', more: 'మరిన్ని చూపించు', langBtn: 'English', theme: 'థీమ్', listView: 'జాబితా', calView: 'క్యాలెండర్',
+    year: 'సంవత్సరం', month: 'నెల', noResults: 'ఫలితాలు లేవు', pdfNote: 'పీడీఎఫ్ డౌన్‌లోడ్ (నమూనా)',
+    dashboard: 'డాష్‌బోర్డ్', upload: 'అప్‌లోడ్', editions: 'సంచికలు', settings: 'సెట్టింగ్స్', users: 'వినియోగదారులు', audit: 'ఆడిట్ లాగ్',
+    todayStatus: 'నేటి సంచిక స్థితి', last7: 'గత 7 రోజులు', analytics: 'విశ్లేషణ', views: 'పేజీ వీక్షణలు', topPages: 'ప్రముఖ పేజీలు', downloads: 'డౌన్‌లోడ్లు', clips: 'క్లిప్‌లు',
+    st_none: 'అప్‌లోడ్ కాలేదు', st_uploaded: 'అప్‌లోడ్ అయింది', st_processing: 'ప్రాసెసింగ్', st_ready: 'సిద్ధం', st_scheduled: 'షెడ్యూల్ చేశారు', st_published: 'ప్రచురితం', st_draft: 'డ్రాఫ్ట్',
+    publishNow: 'ఇప్పుడే ప్రచురించండి', schedule: 'షెడ్యూల్', unpublish: 'ప్రచురణ ఆపండి', markDraft: 'డ్రాఫ్ట్‌గా ఉంచండి',
+    dropPdf: 'పీడీఎఫ్‌ను ఇక్కడ వదలండి లేదా ఎంచుకోండి', onlyPdf: 'పీడీఎఫ్ మాత్రమే, గరిష్టంగా 200 MB', sample: 'నమూనా పీడీఎఫ్ (24 పేజీలు)', badFile: 'పీడీఎఫ్ కాదు లేదా 200 MB కంటే పెద్దది',
+    rotate: 'తిప్పండి', replace: 'మార్చండి', del: 'తొలగించండి', dragHint: 'పేజీలను లాగి క్రమం మార్చండి', review: 'సమీక్ష',
+    name: 'పేరు', email: 'ఈమెయిల్', message: 'సందేశం', send: 'పంపండి', actions: 'చర్యలు', date: 'తేదీ', status: 'స్థితి', view: 'చూడండి', back: 'వెనుకకు',
+    sent: 'సందేశం పంపబడింది', captcha: 'భద్రతా ప్రశ్న', styleGuide: 'స్టైల్ గైడ్', publicSite: 'పబ్లిక్ సైట్', adminPanel: 'అడ్మిన్',
+    aboutBody: 'విశ్వంభర తెలుగు ప్రజల గొంతుకగా దశాబ్దాలుగా నిలుస్తున్న దినపత్రిక. ఈ-పేపర్ ద్వారా ప్రతి రోజు సంచికను ఎక్కడైనా చదవండి.',
+    privacyBody: 'మేము మీ వ్యక్తిగత సమాచారాన్ని సేకరించము. విశ్లేషణ కోసం అనామక వినియోగ గణాంకాలు మాత్రమే ఉపయోగిస్తాము.', termsBody: 'ఈ-పేపర్ కంటెంట్ వ్యక్తిగత, వాణిజ్యేతర ఉపయోగం కోసం మాత్రమే.', contactBody: 'మీ సూచనలు మాకు పంపండి.',
+    colUploaded: 'అప్‌లోడ్', colProcessing: 'ప్రాసెసింగ్', colReady: 'సిద్ధం', colPublished: 'ప్రచురితం', pagesDone: 'పేజీలు పూర్తి'
+  },
+  en: {
+    site: 'Vishvambhara', tagline: 'Telugu Daily · E-Paper', daily: 'Daily',
+    home: 'Home', archives: 'Archives', about: 'About', contact: 'Contact', privacy: 'Privacy', terms: 'Terms',
+    readToday: "Read Today's Paper", today: "Today's Edition", allPages: 'All pages', page: 'Page', pages: 'pages',
+    pickDate: 'Pick a date', search: 'Search', searchPh: 'Date, page number or keyword…', latest: 'Latest editions',
+    dlPdf: 'Download PDF', dlPage: 'Download page', share: 'Share', print: 'Print',
+    clip: 'Clip', clipHint: 'Drag a rectangle over the page', clipSave: 'Download image',
+    prev: 'Previous', next: 'Next', zoomIn: 'Zoom in', zoomOut: 'Zoom out', fitW: 'Fit width', fitS: 'Fit screen',
+    copyLink: 'Copy link', copied: 'Link copied', close: 'Close',
+    rights: '© 2026 Vishvambhara. All rights reserved.', powered: 'Powered by NewsTech', follow: 'Follow us',
+    noEd: 'No edition for this date', more: 'Show more', langBtn: 'తెలుగు', theme: 'Theme', listView: 'List', calView: 'Calendar',
+    year: 'Year', month: 'Month', noResults: 'No results', pdfNote: 'PDF download (mock)',
+    dashboard: 'Dashboard', upload: 'Upload', editions: 'Editions', settings: 'Settings', users: 'Users', audit: 'Audit log',
+    todayStatus: "Today's edition status", last7: 'Last 7 days', analytics: 'Analytics', views: 'Page views', topPages: 'Top pages', downloads: 'Downloads', clips: 'Clips created',
+    st_none: 'Not uploaded', st_uploaded: 'Uploaded', st_processing: 'Processing', st_ready: 'Ready', st_scheduled: 'Scheduled', st_published: 'Published', st_draft: 'Draft',
+    publishNow: 'Publish now', schedule: 'Schedule', unpublish: 'Unpublish', markDraft: 'Mark as draft',
+    dropPdf: 'Drop a PDF here or browse', onlyPdf: 'PDF only, max 200 MB', sample: 'Sample PDF (24 pages)', badFile: 'Not a PDF, or larger than 200 MB',
+    rotate: 'Rotate', replace: 'Replace', del: 'Delete', dragHint: 'Drag pages to reorder', review: 'Review',
+    name: 'Name', email: 'Email', message: 'Message', send: 'Send', actions: 'Actions', date: 'Date', status: 'Status', view: 'View', back: 'Back',
+    sent: 'Message sent', captcha: 'Security question', styleGuide: 'Style guide', publicSite: 'Public site', adminPanel: 'Admin',
+    aboutBody: 'Vishvambhara has been the voice of Telugu readers for decades. Read each day\'s edition anywhere through the e-paper.',
+    privacyBody: 'We do not collect personal information. Only anonymous usage statistics are used for analytics.', termsBody: 'E-paper content is for personal, non-commercial use only.', contactBody: 'Send us your feedback.',
+    colUploaded: 'Uploaded', colProcessing: 'Processing', colReady: 'Ready', colPublished: 'Published', pagesDone: 'pages done'
+  }
+};
+
+// Admin-only strings (staff UI): English fallback for Telugu.
+STR.te.more = 'మరిన్ని';
+Object.assign(STR.en, { more: 'More', login: 'Sign in', password: 'Password', logout: 'Sign out', invalid: 'Invalid email or password', editionDate: 'Edition date', editionTitle: 'Title', editionName: 'Edition', save: 'Save', saved: 'Saved',
+  uploading: 'Uploading…', allEditions: 'All editions', bulkPublish: 'Publish selected', bulkUnpublish: 'Unpublish selected', bulkDelete: 'Delete selected', confirmDelete: 'Delete permanently? This cannot be undone.',
+  siteSettings: 'Site settings', staticPages: 'Static pages', messages: 'Contact messages', newUser: 'New user', role: 'Role', openReview: 'Open review', progress: 'Processing', failed: 'Failed', st_failed: 'Failed',
+  noEditions: 'No editions have been published yet.', notFound: 'Not found', content: 'Content', loading: 'Loading…' });
+
+/* web/js/lib.js */
+// Shared helpers: i18n, API client, icons, modal/toast, dates, state.
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const state = { lang: localStorage.lang || 'te', settings: {} };
+if (localStorage.theme) document.documentElement.dataset.theme = localStorage.theme;
+const t = k => STR[state.lang][k] ?? STR.en[k] ?? k;
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const site = () => state.settings[`site_name_${state.lang}`] || t('site');
+const MON = { te: ['జనవరి', 'ఫిబ్రవరి', 'మార్చి', 'ఏప్రిల్', 'మే', 'జూన్', 'జూలై', 'ఆగస్టు', 'సెప్టెంబర్', 'అక్టోబర్', 'నవంబర్', 'డిసెంబర్'], en: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'] };
+const DAY = { te: ['ఆదివారం', 'సోమవారం', 'మంగళవారం', 'బుధవారం', 'గురువారం', 'శుక్రవారం', 'శనివారం'], en: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'] };
+const months = () => MON[state.lang];
+const weekdays = () => ({ te: ['ఆ', 'సో', 'మం', 'బు', 'గు', 'శు', 'శ'], en: ['S', 'M', 'T', 'W', 'T', 'F', 'S'] })[state.lang];
+const fmt = (d, long) => { const x = new Date(d + 'T00:00:00'); return `${x.getDate()} ${MON[state.lang][x.getMonth()]} ${x.getFullYear()}` + (long ? `, ${DAY[state.lang][x.getDay()]}` : ''); };
+const dayName = d => DAY[state.lang][new Date(d + 'T00:00:00').getDay()];
+const title = (d, n) => `${t('daily')} – ${fmt(d)} – ${t('page')} ${n}`;
+const isoOf = x => `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, '0')}-${String(x.getDate()).padStart(2, '0')}`;
+const today = () => isoOf(new Date());
+const lastDays = n => [...Array(n)].map((_, i) => { const x = new Date(); x.setDate(x.getDate() - i); return isoOf(x); });
+
+const P = {
+    prev: 'm15 18-6-6 6-6', next: 'm9 18 6-6-6-6', zin: 'M11 8v6M8 11h6M21 21l-4.3-4.3M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16z', zout: 'M8 11h6M21 21l-4.3-4.3M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16z',
+    fitw: 'M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4', fits: 'M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3',
+    clip: 'M6 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12',
+    dl: 'M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3', pdf: 'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6',
+    share: 'M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8M16 6l-4-4-4 4M12 2v13', print: 'M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v8H6z',
+    search: 'm21 21-4.3-4.3M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16z', cal: 'M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z',
+    moon: 'M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z', globe: 'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM2 12h20M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20z',
+    home: 'm3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM9 22V12h6v10', arch: 'M21 8v13H3V8M1 3h22v5H1zM10 12h4', x: 'M18 6 6 18M6 6l12 12',
+    rot: 'M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5', trash: 'M3 6h18M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6M10 11v6M14 11v6M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2',
+    up: 'M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12', check: 'M20 6 9 17l-5-5', swap: 'M16 3l4 4-4 4M20 7H4M8 21l-4-4 4-4M4 17h16',
+    grid: 'M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z', bar: 'M18 20V10M12 20V4M6 20v-6', users: 'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z',
+    log: 'M9 11l3 3L22 4M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11', gear: 'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 0 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 0 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 0 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 0 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z',
+    menu: 'M3 6h18M3 12h18M3 18h18', book: 'M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5zM4 19.5V22h16'
+};
+const ic = (n, s = 20) => `<svg class="ic" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${P[n]}"/></svg>`;
+
+const me = () => JSON.parse(sessionStorage.me || 'null');
+async function api(path, { method = 'GET', json, form } = {}) {
+  const h = {}; if (json) h['content-type'] = 'application/json';
+  if (me()) h.authorization = 'Bearer ' + me().token;
+  const r = await fetch(path, { method, headers: h, body: json ? JSON.stringify(json) : form });
+  const b = r.status === 204 ? null : await r.json().catch(() => null);
+  if (r.status === 401 && me()) { sessionStorage.removeItem('me'); go('/admin', true); }
+  if (!r.ok) throw Object.assign(new Error(b?.error || r.statusText), { status: r.status });
+  return b;
+}
+// Routing: normal history paths when served by the API; '#/path' hashes for the standalone file / static hosting.
+const mode = { hash: false };
+const cur = () => mode.hash ? (location.hash.slice(1) || '/') : location.pathname;
+const setUrl = path => history.replaceState(null, '', mode.hash ? '#' + path : path);
+const mediaUrl = (id, p, k) => window.EPAPER_MEDIA ? window.EPAPER_MEDIA(id, p, k) : `/media/${id}/${p}/${k}`;
+const go = (path, replace) => {
+  if (mode.hash) { replace ? location.replace('#' + path) : (location.hash = path); return; } // hashchange triggers render
+  history[replace ? 'replaceState' : 'pushState'](null, '', path); dispatchEvent(new Event('app:render'));
+};
+const track = (type, date, page) => fetch('/api/track', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ type, date, page }), keepalive: true }).catch(() => {});
+
+const toast = m => {
+  let e = $('#toast');
+  if (!e) { e = document.createElement('div'); e.id = 'toast'; e.setAttribute('role', 'status'); document.body.append(e); }
+  e.textContent = m; e.classList.add('on'); clearTimeout(e._t); e._t = setTimeout(() => e.classList.remove('on'), 2600);
+};
+const modal = html => {
+  const m = document.createElement('div'); m.className = 'modal'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true');
+  m.innerHTML = `<div class="modal-b"><button class="modal-x" aria-label="${t('close')}">${ic('x')}</button>${html}</div>`;
+  const close = () => { m.remove(); document.removeEventListener('keydown', esck); };
+  const esck = e => e.key === 'Escape' && close();
+  m.addEventListener('click', e => { if (e.target === m || e.target.closest('.modal-x')) close(); });
+  document.addEventListener('keydown', esck); document.body.append(m); $('.modal-x', m).focus();
+  m.close = close; return m;
+};
+const save = (canvas, name) => canvas.toBlob(b => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1e3); });
+const setMeta = (ttl, img) => {
+  document.title = `${ttl} | ${site()}`;
+  for (const [p, v] of [['og:title', ttl], ['og:image', img ? new URL(img, location.href).href : ''], ['og:url', location.href]]) {
+    let m = $(`meta[property="${p}"]`); if (!m) { m = document.createElement('meta'); m.setAttribute('property', p); document.head.append(m); } m.content = v;
+  }
+};
+const timers = new Set();
+const poll = (fn, ms) => { const id = setInterval(fn, ms); timers.add(id); return id; };
+const clearTimers = () => { timers.forEach(clearInterval); timers.clear(); };
+
+// calendar: only days with a published edition are enabled
+const cache = {};
+const bust = () => Object.keys(cache).forEach(k => delete cache[k]);
+const monthEditions = ym => cache[ym] ??= api('/api/editions?month=' + ym).then(l => l.filter(e => e.name === 'Main'));
+function mountCal(el, { selected, onPick }) {
+  let [y, m] = (selected || today()).split('-').map(Number); m--;
+  const draw = async () => {
+    const ym = `${y}-${String(m + 1).padStart(2, '0')}`, has = new Set((await monthEditions(ym)).map(e => e.date));
+    const first = new Date(y, m, 1).getDay(), dim = new Date(y, m + 1, 0).getDate();
+    el.innerHTML = `<div class="cal"><div class="cal-h"><button data-m="-1" aria-label="${t('prev')}">${ic('prev', 18)}</button><strong>${MON[state.lang][m]} ${y}</strong><button data-m="1" aria-label="${t('next')}">${ic('next', 18)}</button></div>
+      <div class="cal-g">${weekdays().map(w => `<span class="cal-w">${w}</span>`).join('')}${'<span></span>'.repeat(first)}${[...Array(dim)].map((_, i) => {
+      const d = `${ym}-${String(i + 1).padStart(2, '0')}`, h = has.has(d);
+      return `<button class="cal-d${h ? ' has' : ''}${d === selected ? ' on' : ''}${d === today() ? ' now' : ''}" data-d="${d}"${h ? '' : ` disabled title="${t('noEd')}"`}>${i + 1}</button>`;
+    }).join('')}</div></div>`;
+  };
+  el.onclick = e => {
+    const mb = e.target.closest('[data-m]'), db = e.target.closest('[data-d]');
+    if (mb) { m += +mb.dataset.m; if (m < 0) { m = 11; y--; } else if (m > 11) { m = 0; y++; } draw(); } else if (db) onPick(db.dataset.d);
+  };
+  return draw();
+}
+
+/* web/js/public.js */
+// Public site (Direction B): home, edition viewer, archives, static pages.
+
+const tools = () => `<button class="ib" data-act="lang" aria-label="Language">${ic('globe')}<span class="hide-m">${t('langBtn')}</span></button><button class="ib" data-act="theme" aria-label="${t('theme')}">${ic('moon')}</button>`;
+const nv = (h, k, p) => `<a href="${h}"${p === h ? ' aria-current="page"' : ''}>${t(k)}</a>`;
+const tab = (h, i, k, p) => `<a href="${h}"${p === h ? ' aria-current="page"' : ''}>${ic(i, 22)}${t(k)}</a>`;
+const app = () => $('#app');
+
+const shell = (inner, latest) => {
+  const p = cur(), s = state.settings, soc = (k, l) => s[k] ? `<a href="${esc(s[k])}" target="_blank" rel="noopener">${l}</a>` : '';
+  return `<header class="top"><div class="wrap"><a class="brand" href="/">${esc(site())}</a><nav aria-label="Main">${nv('/', 'home', p)}${nv('/archives', 'archives', p)}${nv('/page/about', 'about', p)}${nv('/page/contact', 'contact', p)}${nv('/page/privacy', 'privacy', p)}</nav>
+    <a class="ib" href="/archives" aria-label="${t('search')}">${ic('search')}</a>${tools()}</div></header>
+    <main class="wrap">${inner}</main>
+    <footer><div class="wrap"><a href="/page/about">${t('about')}</a><a href="/page/contact">${t('contact')}</a><a href="/page/privacy">${t('privacy')}</a><a href="/page/terms">${t('terms')}</a>${window.EPAPER_DEMO ? '' : `<a href="/admin">${t('adminPanel')}</a>`}
+    <p>${soc('whatsapp', 'WhatsApp')}${soc('facebook', 'Facebook')}${soc('x', 'X')}</p><p>${esc(s.footer_text || t('rights'))} · ${esc(s.powered_by || t('powered'))}</p></div></footer>
+    <nav class="tabs" aria-label="Tabs">${tab('/', 'home', 'home', p)}${tab(latest ? `/edition/${latest}/page/1` : '/', 'book', 'readToday', p)}${tab('/archives', 'arch', 'archives', p)}${tab('/archives', 'search', 'search', 'x')}${tab('/page/about', 'menu', 'about', p)}</nav>`;
+};
+const latestList = async () => (await api('/api/editions')).filter(e => e.name === 'Main');
+
+async function home(date) {
+  const list = await latestList();
+  if (!list.length) { app().innerHTML = shell(`<div class="empty"><h2>${esc(site())}</h2><p>${t('noEditions')}</p></div>`); return; }
+  date ||= list[0].date;
+  const ed = await api('/api/editions/' + date).catch(() => null);
+  if (!ed) { app().innerHTML = shell(`<div class="empty"><p>${t('noEd')}</p><a class="btn" href="/">${t('home')}</a></div>`, list[0].date); return; }
+  const n = ed.pages.length, isLatest = date === list[0].date;
+  app().innerHTML = shell(`<section class="hero"><div><span class="pill">${isLatest ? t('today') : t('daily')}</span><h2>${fmt(date, true)}</h2><p class="muted">${esc(ed.title)} · ${n} ${t('pages')}</p>
+    <p><a class="btn btn-primary" href="/edition/${date}/page/1">${t('readToday')} ${ic('next', 18)}</a> <button class="btn" id="dp">${ic('cal', 18)} ${t('pickDate')}</button></p><div class="pop" id="pop" hidden></div></div>
+    <a href="/edition/${date}/page/1"><img src="${ed.pages[0].image}" alt="${esc(title(date, 1))}"></a></section>
+    <div class="sec"><h2>${t('allPages')}</h2><a href="/archives">${t('archives')} →</a></div>
+    <div class="grid">${ed.pages.map(p => `<a href="/edition/${date}/page/${p.n}"><img loading="lazy" src="${p.thumb}" alt="${esc(title(date, p.n))}"><span>${t('page')} ${p.n}</span></a>`).join('')}</div>
+    <div class="sec"><h2>${t('latest')}</h2></div><div class="dstrip">${list.slice(0, 14).map(e => `<a class="dchip${e.date === date ? ' on' : ''}" href="/edition/${e.date}"><small>${dayName(e.date).slice(0, 3)}</small><b>${+e.date.slice(8)}</b></a>`).join('')}</div>`, list[0].date);
+  setMeta(t('tagline'));
+  const pop = $('#pop'); $('#dp').onclick = () => pop.hidden = !pop.hidden;
+  mountCal(pop, { selected: date, onPick: d => go('/edition/' + d) });
+}
+
+// ---------- viewer ----------
+let vCleanup = () => {};
+const destroyViewer = () => vCleanup();
+const loadImg = src => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; });
+
+async function viewer(date, page) {
+  const ed = await api('/api/editions/' + date).catch(() => null);
+  if (!ed) { app().innerHTML = shell(`<div class="empty"><p>${t('noEd')}</p><a class="btn" href="/">${t('home')}</a></div>`); return; }
+  const N = ed.pages.length;
+  let n = Math.min(Math.max(+page, 1), N), z = 1, fit = 'width', clip = false;
+  const b = (a, i, l, c = '') => `<button class="vw-b ${c}" data-a="${a}" title="${t(l)}" aria-label="${t(l)}">${ic(i)}<span>${t(l)}</span></button>`;
+  app().innerHTML = `<div class="vwrap"><div class="vprog"></div><div class="vtop"><a href="/edition/${date}" aria-label="${t('back')}">${ic('prev', 22)}</a><span>${esc(title(date, n))}</span>${tools()}</div>
+    <div class="vw"><div class="vw-bar" role="toolbar">
+      <div class="vw-g">${b('prev', 'prev', 'prev')}<span class="vw-n" aria-live="polite"></span>${b('next', 'next', 'next')}</div>
+      <div class="vw-g">${b('zout', 'zout', 'zoomOut')}${b('zin', 'zin', 'zoomIn')}${b('fitw', 'fitw', 'fitW', 'sm-hide')}${b('fits', 'fits', 'fitS', 'sm-hide')}${b('clip', 'clip', 'clip')}</div>
+      <div class="vw-g sm-hide">${b('dlpage', 'dl', 'dlPage')}${b('dlpdf', 'pdf', 'dlPdf')}${b('share', 'share', 'share')}${b('print', 'print', 'print')}</div>${b('more', 'menu', 'more', 'vw-more')}</div>
+      <div class="vw-hint" hidden>${t('clipHint')}</div><div class="vw-stage" tabindex="0"><div class="vw-pages"></div></div>
+      <div class="vw-thumbs">${ed.pages.map(p => `<button class="vw-th" data-p="${p.n}" aria-label="${t('page')} ${p.n}"><img loading="lazy" alt="" src="${p.thumb}"><span>${p.n}</span></button>`).join('')}</div></div></div>`;
+  const root = $('.vwrap'), stage = $('.vw-stage'), pg = $('.vw-pages'), bar = $('.vw-bar'), top = $('.vtop');
+  const urlOf = p => ed.pages[p - 1].image;
+  const size = () => {
+    const aw = stage.clientWidth - 24, ah = stage.clientHeight - 24, img = $('img', pg), r = img?.naturalWidth ? img.naturalHeight / img.naturalWidth : 1.5;
+    const w = Math.max(120, fit === 'width' ? aw : Math.min(aw, ah / r)) * z;
+    if (img) img.style.width = w + 'px';
+  };
+  const render = () => {
+    pg.innerHTML = `<div class="vw-pg"><img src="${urlOf(n)}" alt="${esc(title(date, n))}" draggable="false"><div class="vw-clip"></div></div>`;
+    $('img', pg).onload = size; size(); stage.scrollTo(0, 0);
+    $('.vw-n').textContent = `${n} / ${N}`; $('.vprog').style.width = (n / N * 100) + '%'; $('.vtop span').textContent = title(date, n);
+    $$('.vw-th').forEach(x => { const on = +x.dataset.p === n; x.classList.toggle('on', on); if (on) x.scrollIntoView({ block: 'nearest', inline: 'center' }); });
+    setUrl(`/edition/${date}/page/${n}`); setMeta(title(date, n), urlOf(n)); track('view', date, n);
+  };
+  const go1 = d => { n = Math.min(N, Math.max(1, n + d)); render(); };
+  const shareModal = () => {
+    const u = encodeURIComponent(location.href), tt = encodeURIComponent(title(date, n));
+    const m = modal(`<h3>${t('share')}</h3><ul class="share"><li><a target="_blank" rel="noopener" href="https://wa.me/?text=${tt}%20${u}">WhatsApp</a></li><li><a target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=${u}">Facebook</a></li><li><a target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text=${tt}&url=${u}">X</a></li><li><button data-copy>${t('copyLink')}</button></li></ul>`);
+    $('[data-copy]', m).onclick = () => { navigator.clipboard?.writeText(location.href); toast(t('copied')); };
+  };
+  const toCanvas = async (img, sx = 0, sy = 0, sw = img.naturalWidth, sh = img.naturalHeight) => {
+    const c = Object.assign(document.createElement('canvas'), { width: Math.round(sw), height: Math.round(sh) });
+    c.getContext('2d').drawImage(img, sx, sy, sw, sh, 0, 0, c.width, c.height); return c;
+  };
+  const hide = h => { bar.classList.toggle('hide', h); top.classList.toggle('hide', h); };
+  const A = {
+    prev: () => go1(-1), next: () => go1(1),
+    zin: () => { z = Math.min(5, z * 1.25); size(); }, zout: () => { z = Math.max(.5, z / 1.25); size(); },
+    fitw: () => { fit = 'width'; z = 1; size(); }, fits: () => { fit = 'screen'; z = 1; size(); },
+    clip: () => { clip = !clip; pg.classList.toggle('clipping', clip); $('.vw-hint').hidden = !clip; $('[data-a=clip]').setAttribute('aria-pressed', clip); },
+    dlpage: async () => { save(await toCanvas(await loadImg(urlOf(n))), `${date}-page-${n}.png`); track('download', date, n); },
+    dlpdf: () => { if (window.EPAPER_DEMO) return toast(t('pdfNote')); location.href = `/media/${ed.id}/pdf`; track('download', date, null); },
+    share: shareModal, print: () => print(),
+    more: () => {
+      const items = [['dlpage', 'dl', 'dlPage'], ['dlpdf', 'pdf', 'dlPdf'], ['share', 'share', 'share'], ['print', 'print', 'print'], ['fitw', 'fitw', 'fitW'], ['fits', 'fits', 'fitS']];
+      const m = modal(`<ul class="sheet-list">${items.map(([a, i, l]) => `<li><button data-x="${a}">${ic(i)} ${t(l)}</button></li>`).join('')}</ul>`);
+      m.onclick = e => { const x = e.target.closest('[data-x]'); if (x) { m.close(); A[x.dataset.x](); } else if (e.target === m) m.close(); };
+    }
+  };
+  root.addEventListener('click', e => {
+    const a = e.target.closest('[data-a]'), th = e.target.closest('.vw-th');
+    if (a) A[a.dataset.a](); else if (th) { n = +th.dataset.p; render(); }
+  });
+  const key = e => {
+    if (/input|textarea|select/i.test(e.target.tagName) || $('.modal')) return;
+    if (e.key === 'ArrowRight') go1(1); else if (e.key === 'ArrowLeft') go1(-1); else if (e.key === '+' || e.key === '=') A.zin(); else if (e.key === '-') A.zout();
+  };
+  document.addEventListener('keydown', key); addEventListener('resize', size);
+  vCleanup = () => { document.removeEventListener('keydown', key); removeEventListener('resize', size); vCleanup = () => {}; };
+
+  // clip tool: crop from the natural-resolution image so the output is exactly what was selected
+  let sel = null;
+  pg.addEventListener('pointerdown', e => {
+    const o = e.target.closest('.vw-clip'); if (!o || !clip) return;
+    const r = o.getBoundingClientRect(), box = document.createElement('div'); box.className = 'vw-box'; o.append(box); o.setPointerCapture(e.pointerId);
+    sel = { o, r, box, x0: e.clientX - r.left, y0: e.clientY - r.top, x: null };
+  });
+  pg.addEventListener('pointermove', e => {
+    if (!sel) return;
+    const x = Math.min(Math.max(e.clientX - sel.r.left, 0), sel.r.width), y = Math.min(Math.max(e.clientY - sel.r.top, 0), sel.r.height);
+    Object.assign(sel.box.style, { left: Math.min(x, sel.x0) + 'px', top: Math.min(y, sel.y0) + 'px', width: Math.abs(x - sel.x0) + 'px', height: Math.abs(y - sel.y0) + 'px' }); sel.x = x; sel.y = y;
+  });
+  pg.addEventListener('pointerup', async () => {
+    if (!sel) return;
+    const s = sel; sel = null; s.box.remove();
+    if (s.x === null || Math.abs(s.x - s.x0) < 8 || Math.abs(s.y - s.y0) < 8) return;
+    const img = await loadImg(urlOf(n)), k = img.naturalWidth / s.r.width;
+    const out = await toCanvas(img, Math.min(s.x, s.x0) * k, Math.min(s.y, s.y0) * k, Math.abs(s.x - s.x0) * k, Math.abs(s.y - s.y0) * k);
+    track('clip', date, n);
+    const m = modal(`<h3>${t('clip')} · ${out.width}×${out.height}px</h3><img class="clip-prev" alt="" src="${out.toDataURL()}"><p><button class="btn btn-primary" data-s>${ic('dl')} ${t('clipSave')}</button> <button class="btn" data-sh>${ic('share')} ${t('share')}</button></p>`);
+    $('[data-s]', m).onclick = () => save(out, `${date}-p${n}-clip.png`);
+    $('[data-sh]', m).onclick = () => { m.close(); shareModal(); };
+  });
+  // swipe, pinch, hide-on-scroll toolbar
+  let tx = null, ty, pd = null, y0 = 0;
+  const dist = e => Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+  stage.addEventListener('touchstart', e => { if (e.touches.length === 1) { tx = e.touches[0].clientX; ty = e.touches[0].clientY; } else if (e.touches.length === 2) { tx = null; pd = dist(e) / z; } }, { passive: true });
+  stage.addEventListener('touchmove', e => { if (e.touches.length === 2 && pd) { z = Math.min(5, Math.max(.5, dist(e) / pd)); size(); } }, { passive: true });
+  stage.addEventListener('touchend', e => {
+    if (tx !== null && !clip && z <= 1.05) { const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty; if (Math.abs(dx) > 60 && Math.abs(dx) > 2 * Math.abs(dy)) go1(dx < 0 ? 1 : -1); }
+    tx = null; pd = null;
+  }, { passive: true });
+  stage.addEventListener('scroll', () => { const d = stage.scrollTop - y0; if (Math.abs(d) > 8) { hide(d > 0); y0 = stage.scrollTop; } }, { passive: true });
+  render();
+}
+
+// ---------- archives ----------
+async function archives() {
+  app().innerHTML = shell(`<div class="sec"><h2>${t('archives')}</h2></div><div id="ar"></div>`);
+  const now = new Date(), el = $('#ar');
+  let y = now.getFullYear(), mo = now.getMonth(), view = 'list', q = '', shown = 12, seq = 0;
+  el.innerHTML = `<div class="ar-ctl"><select id="ay" aria-label="${t('year')}">${[0, 1, 2].map(i => `<option>${y - i}</option>`).join('')}</select><select id="am" aria-label="${t('month')}">${months().map((n, i) => `<option value="${i}">${n}</option>`).join('')}</select>
+    <div class="seg"><button data-v="list" aria-pressed="true">${t('listView')}</button><button data-v="cal" aria-pressed="false">${t('calView')}</button></div>
+    <label class="ar-s">${ic('search', 18)}<input type="search" placeholder="${t('searchPh')}" aria-label="${t('search')}"></label></div><div class="ar-out"></div>`;
+  const out = $('.ar-out', el); $('#am', el).value = mo;
+  const row = (id, date, page, sub) => `<a class="ar-row" href="/edition/${date}/page/${page}"><img loading="lazy" alt="" src="${mediaUrl(id, page, 'thumb')}"><span><b>${fmt(date, true)}</b><br><small class="muted">${t('page')} ${page}${sub ? ' · ' + esc(sub) : ''}</small></span></a>`;
+  const more = (len) => len > shown ? `<p class="ar-more"><button class="btn" data-more>${t('more')} (${len - shown})</button></p>` : '';
+  const draw = async () => {
+    const my = ++seq, ym = `${y}-${String(mo + 1).padStart(2, '0')}`;
+    let html;
+    if (/^\d{4}-\d{2}-\d{2}$/.test(q)) { const e = await api('/api/editions/' + q).catch(() => null); html = e ? `<div class="ar-list">${row(e.id, e.date, 1, e.title)}</div>` : `<p class="muted">${t('noEd')}</p>`; }
+    else if (/^\d{1,2}$/.test(q)) { const l = await monthEditions(ym); html = l.filter(e => +q <= e.page_count).length ? `<div class="ar-list">${l.filter(e => +q <= e.page_count).map(e => row(e.id, e.date, +q)).join('')}</div>` : `<p class="muted">${t('noResults')}</p>`; }
+    else if (q.length >= 2) { const r = await api('/api/search?q=' + encodeURIComponent(q)); html = r.length ? `<div class="ar-list">${r.slice(0, shown).map(x => row(x.id, x.date, x.page)).join('')}</div>${more(r.length)}` : `<p class="muted">${t('noResults')}</p>`; }
+    else if (view === 'cal') { if (my === seq) { await mountCal(out, { selected: `${ym}-01`, onPick: d => go('/edition/' + d) }); } return; }
+    else { const l = await monthEditions(ym); html = l.length ? `<div class="ar-list">${l.map(e => row(e.id, e.date, 1, e.title)).join('')}</div>` : `<p class="muted">${t('noEd')}</p>`; }
+    if (my === seq) out.innerHTML = html;
+  };
+  let tm;
+  el.addEventListener('change', e => { if (e.target.id === 'ay') y = +e.target.value; if (e.target.id === 'am') mo = +e.target.value; shown = 12; draw(); });
+  el.addEventListener('input', e => { if (e.target.type === 'search') { clearTimeout(tm); tm = setTimeout(() => { q = e.target.value.trim(); shown = 12; draw(); }, 300); } });
+  el.addEventListener('click', e => {
+    const v = e.target.closest('[data-v]'); if (v) { view = v.dataset.v; $$('[data-v]', el).forEach(x => x.setAttribute('aria-pressed', x === v)); draw(); }
+    if (e.target.closest('[data-more]')) { shown += 12; draw(); }
+  });
+  draw();
+}
+
+// ---------- static pages ----------
+async function staticPage(slug) {
+  const p = await api('/api/pages/' + slug).catch(() => null), l = state.lang;
+  const ttl = p?.[`title_${l}`] || t(slug), body = p?.[`body_${l}`] || t(slug + 'Body');
+  const form = slug === 'contact' ? `<form class="form" id="cf"><label>${t('name')}<input name="name" required maxlength="80"></label><label>${t('email')}<input name="email" type="email" required maxlength="120"></label><label>${t('message')}<textarea name="message" required rows="5" maxlength="1000"></textarea></label>
+    <input type="text" name="website" tabindex="-1" autocomplete="off" class="sr" aria-hidden="true"><button class="btn btn-primary">${t('send')}</button></form>` : '';
+  app().innerHTML = shell(`<article class="static"><h1>${esc(ttl)}</h1><div class="pagebody">${esc(body).split(/\n{2,}/).map(x => `<p>${x}</p>`).join('')}</div>${form}</article>`);
+  setMeta(ttl);
+  $('#cf')?.addEventListener('submit', async e => {
+    e.preventDefault(); const f = e.target, d = Object.fromEntries(new FormData(f));
+    try { await api('/api/contact', { method: 'POST', json: { name: d.name, email: d.email, message: d.message, website: d.website } }); toast(t('sent')); f.reset(); } catch (err) { toast(err.message); }
+  });
+}
+
+/* build/mock.js */
+// Demo backend for the standalone file: used only when no real API answers. Intercepts fetch('/api/...').
+// Relies on window.pageSrc / window.headline from prototypes/shared/data.js (inlined by build-public.mjs).
+async function maybeDemo() {
+  if (location.protocol !== 'file:') {
+    try { const r = await fetch('/api/settings'); if (r.ok && (r.headers.get('content-type') || '').includes('json')) return false; } catch {}
+  }
+  window.EPAPER_DEMO = true;
+  const real = window.fetch, J = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { 'content-type': 'application/json' } });
+  const h = s => [...s].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
+  const list = [];
+  for (let i = 0; i < 120; i++) {
+    if (i % 9 === 5) continue;
+    const x = new Date(); x.setDate(x.getDate() - i);
+    const date = isoOf(x); list.push({ id: +date.replace(/-/g, ''), date, name: 'Main', title: 'Main edition', page_count: i === 0 ? 12 : 8 + h(date) % 17 });
+  }
+  const dateOf = id => String(id).replace(/(\d{4})(\d\d)(\d\d)/, '$1-$2-$3');
+  window.EPAPER_MEDIA = (id, p) => pageSrc(dateOf(id), p);
+  window.fetch = async (u, o = {}) => {
+    const url = new URL(u, 'http://demo'), p = url.pathname, m = o.method || 'GET', q = url.searchParams;
+    if (!p.startsWith('/api/')) return real(u, o);
+    if (p === '/api/settings') return J({});
+    if (p === '/api/editions') return J(list.filter(e => !q.get('month') || e.date.startsWith(q.get('month'))));
+    let r;
+    if ((r = p.match(/^\/api\/editions\/(\d{4}-\d{2}-\d{2})$/))) {
+      const e = list.find(x => x.date === r[1]); if (!e) return J({ error: 'not found' }, 404);
+      return J({ ...e, pages: [...Array(e.page_count)].map((_, i) => { const s = pageSrc(e.date, i + 1); return { n: i + 1, image: s, thumb: s }; }) });
+    }
+    if (p === '/api/search') {
+      const s = (q.get('q') || '').toLowerCase(), out = [];
+      for (const e of list) for (let n = 1; n <= e.page_count && out.length < 60; n++) if ((headline(e.date, n, 'te') + ' ' + headline(e.date, n, 'en')).toLowerCase().includes(s)) out.push({ id: e.id, date: e.date, page: n });
+      return J(out);
+    }
+    if (p.startsWith('/api/pages/')) return J({ error: 'not found' }, 404);
+    if (p === '/api/contact' && m === 'POST') return J({ ok: true }, 201);
+    if (p === '/api/track') return new Response(null, { status: 204 });
+    return J({ error: 'demo mode: not available' }, 404);
+  };
+  return true;
+}
+
+/* web/js/app.js */
+
+const D = '(\\d{4}-\\d{2}-\\d{2})';
+const routes = [
+  [/^\/$/, () => home()], [new RegExp(`^/edition/${D}/?$`), d => home(d)], [new RegExp(`^/edition/${D}/page/(\\d+)/?$`), viewer],
+  [/^\/archives\/?$/, archives], [/^\/page\/(\w+)\/?$/, staticPage]
+];
+async function render() {
+  destroyViewer(); clearTimers(); document.documentElement.lang = state.lang;
+  const p = cur(), sk = setTimeout(() => { $('#app').innerHTML = `<div class="skel-wrap"><div class="skel" style="height:56px"></div><div class="skel" style="height:300px;margin:16px 0"></div><div class="skel-grid">${'<div class="skel"></div>'.repeat(6)}</div></div>`; }, 200);
+  try {
+    for (const [re, fn] of routes) { const m = p.match(re); if (m) { await fn(...m.slice(1)); if (!/\/page\/\d+/.test(p)) scrollTo(0, 0); return; } }
+    $('#app').innerHTML = shell(`<div class="empty"><h2>404</h2><a class="btn" href="/">←</a></div>`);
+  } catch (e) { $('#app').innerHTML = shell(`<div class="empty"><p>${String(e.message).replace(/[<&]/g, '')}</p></div>`); } finally { clearTimeout(sk); }
+}
+addEventListener('app:render', render);
+addEventListener('popstate', render);
+addEventListener('hashchange', () => mode.hash && render());
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="/"]'), l = e.target.closest('[data-act=lang]'), th = e.target.closest('[data-act=theme]');
+  if (a && !a.target && !e.ctrlKey && !e.metaKey && !e.shiftKey && !a.hasAttribute('download')) { e.preventDefault(); go(a.getAttribute('href')); }
+  if (l) { state.lang = state.lang === 'te' ? 'en' : 'te'; localStorage.lang = state.lang; render(); }
+  if (th) { const v = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = localStorage.theme = v; }
+});
+if (typeof maybeDemo === 'function') mode.hash = await maybeDemo(); // standalone build only: demo data when no API is reachable
+state.settings = await api('/api/settings').catch(() => ({}));
+if (!localStorage.lang && state.settings.default_lang) state.lang = state.settings.default_lang;
+render();
+</script></body></html>
