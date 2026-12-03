@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="te">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Direction A — Classic Broadsheet</title>
+<meta property="og:title" content=""><meta property="og:image" content=""><meta property="og:url" content=""><meta property="og:type" content="article">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Telugu:wght@400;700;900&family=Noto+Sans+Telugu:wght@400;600&family=Playfair+Display:wght@700;900&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared/base.css">
+<style>
+:root{--bg:#f6f1e7;--fg:#1c1a17;--muted:#5d574d;--line:#1c1a17;--accent:#8b1e1e;--card:#fbf8f1;--radius:0;--stage:#3b3b3b;--bar:#2a2a2a;--fh:'Playfair Display','Noto Serif Telugu',serif;--fb:'Source Serif 4','Noto Serif Telugu',serif;--sw:1.5}
+[data-theme=dark]{--bg:#16140f;--fg:#efe8d8;--muted:#b0a68f;--line:#efe8d8;--accent:#e0705f;--accent-fg:#16140f;--card:#1f1c15;--stage:#111;--bar:#000}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+/* masthead */
+.mast{border-bottom:3px double var(--line);margin-bottom:24px}
+.mast-top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding:6px 0;font-size:14px;gap:8px;flex-wrap:wrap}
+.mast-top .r{display:flex;gap:4px;align-items:center}
+.mast-top button,.mast-top a.i{border:0;background:none;padding:6px 8px;display:inline-flex;align-items:center;gap:4px;text-decoration:none}
+.logo{display:block;text-align:center;text-decoration:none;padding:12px 0 4px}
+.logo h1{font-size:clamp(44px,9vw,84px);font-weight:900;color:var(--accent);letter-spacing:.02em}
+.logo small{display:block;letter-spacing:.2em;font-size:13px;text-transform:uppercase;color:var(--muted)}
+.mast nav{display:flex;justify-content:center;gap:4px 28px;border-top:1px solid var(--line);margin-top:8px;padding:6px 0;overflow-x:auto;white-space:nowrap}
+.mast nav a{text-decoration:none;padding:6px 4px;font-weight:600}
+.mast nav a[aria-current]{color:var(--accent);border-bottom:2px solid var(--accent)}
+/* home */
+.hero3{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:0;border-bottom:1px solid var(--line);padding-bottom:24px}
+.hero3>*{padding:0 24px;border-right:1px solid var(--line)}.hero3>*:first-child{padding-left:0}.hero3>*:last-child{border:0;padding-right:0}
+.kick{text-transform:uppercase;letter-spacing:.15em;font-size:13px;color:var(--accent);font-weight:700}
+.hero3 h2{font-size:32px;margin:8px 0 12px}
+.hero3 .cover img{width:100%;border:1px solid var(--line);box-shadow:4px 4px 0 #0002}
+.pop{margin-top:12px;border:1px solid var(--line);padding:12px;background:var(--card)}
+.list{list-style:none;padding:0;margin:8px 0}.list li{border-bottom:1px dotted var(--line);padding:6px 0}.list a{text-decoration:none}.list a:hover{color:var(--accent)}
+.rule{border-top:3px double var(--line);margin:32px 0 16px;padding-top:8px;font-size:26px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-bottom:40px}
+.grid3 a{text-decoration:none;display:block;border-top:1px solid var(--line);padding-top:8px}
+.grid3 img{width:100%;aspect-ratio:2/3;object-fit:cover;object-position:top;border:1px solid var(--line);background:#fff}
+.grid3 b{font-family:var(--fh)}
+.sub{display:flex;justify-content:space-between}
+footer{border-top:3px double var(--line);margin-top:48px;padding:24px 0;text-align:center;font-size:14px}
+footer nav{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;margin:8px 0}
+/* archive rows */
+.ar-row{display:grid;grid-template-columns:56px 1fr auto;gap:16px;align-items:center;text-decoration:none;border-bottom:1px solid var(--line);padding:10px 0}
+.ar-row img{width:56px;aspect-ratio:2/3;object-fit:cover;object-position:top;border:1px solid var(--line)}
+.ar-row:hover b{color:var(--accent)}
+/* viewer */
+.vhead{height:var(--hdr);display:flex;align-items:center;gap:16px;padding:0 16px;border-bottom:3px double var(--line);background:var(--bg)}
+.vhead h1{font-size:24px;color:var(--accent);font-weight:900}.vhead span{flex:1;font-size:14px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vhead a{text-decoration:none;font-weight:600}
+/* admin: conservative blue-grey */
+.adm{--bg:#eef1f5;--fg:#1f2933;--muted:#52606d;--line:#cbd2d9;--accent:#3e5c76;--card:#fff;--radius:3px;--fb:'Noto Sans Telugu',system-ui,sans-serif;--fh:'Noto Sans Telugu',system-ui,sans-serif;min-height:100vh;background:var(--bg);color:var(--fg);font-family:var(--fb)}
+[data-theme=dark] .adm{--bg:#1c242c;--fg:#e4e7eb;--muted:#9aa5b1;--line:#3e4c59;--accent:#7aa2c4;--card:#232d37}
+.adm-bar{background:#243b53;color:#fff;display:flex;align-items:center;gap:20px;padding:0 24px;flex-wrap:wrap}
+.adm-bar b{font-size:18px;padding:12px 0}.adm-bar a{color:#d9e2ec;text-decoration:none;padding:14px 4px;border-bottom:3px solid transparent}
+.adm-bar a[aria-current]{border-color:#9fb3c8;color:#fff}.adm-bar .sp{flex:1}
+.adm main{max-width:1100px;margin:0 auto;padding:24px 16px}
+.adm .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:20px}
+.adm h2{font-size:18px;margin-bottom:12px}.adm h3{margin:16px 0 8px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:20px}
+.kpis .panel{margin:0}.kpis strong{display:block;font-size:30px;line-height:1.3}
+table{width:100%;border-collapse:collapse;font-size:15px}th{text-align:left;background:#e4e9ee;color:#243b53;padding:8px 12px;border-bottom:2px solid var(--line)}
+[data-theme=dark] th{background:#2c3946;color:#e4e7eb}
+td{padding:8px 12px;border-bottom:1px solid var(--line)}tr:hover td{background:#00000008}
+.two{display:grid;grid-template-columns:1.6fr 1fr;gap:20px}
+.adm .btn-primary{background:#3e5c76}
+@media (max-width:820px){
+ .hero3{grid-template-columns:1fr}.hero3>*{border:0;padding:0 0 16px}.hero3 .cover{order:-1}
+ .grid3{grid-template-columns:repeat(2,1fr);gap:12px}.kpis{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}
+ .vhead span{display:none}table{display:block;overflow-x:auto}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="shared/strings.js"></script><script src="shared/data.js"></script><script src="shared/core.js"></script>
+<script>
+const {t, ic, fmt, title, $} = Core;
+const link = (h, k, a) => `<a href="#/${h}"${a === h ? ' aria-current="page"' : ''}>${t(k)}</a>`;
+const tools = `<button data-act="lang" aria-label="Language">${ic('globe', 18)} ${t('langBtn')}</button><button data-act="theme" aria-label="${t('theme')}">${ic('moon', 18)}</button>`;
+const header = (act) => `<header class="mast wrap">
+  <div class="mast-top"><span>${fmt(TODAY, true)}</span><span class="r">
+    <a class="i" href="#/archive" aria-label="${t('search')}">${ic('search', 18)}</a>
+    <a class="i" href="#" data-toast="Facebook">f</a><a class="i" href="#" data-toast="X">X</a><a class="i" href="#" data-toast="WhatsApp">WA</a>${tools}</span></div>
+  <a class="logo" href="#/home"><h1>${t('site')}</h1><small>${t('tagline')}</small></a>
+  <nav aria-label="Main">${link('home', 'home', act)}${link('archive', 'archives', act)}${link('page/about', 'about', act)}${link('page/contact', 'contact', act)}${link('page/privacy', 'privacy', act)}</nav></header>`;
+const footer = `<footer class="wrap"><nav><a href="#/page/about">${t('about')}</a><a href="#/page/contact">${t('contact')}</a><a href="#/page/privacy">${t('privacy')}</a><a href="#/page/terms">${t('terms')}</a><a href="#/style">${t('styleGuide')}</a><a href="#/admin">${t('adminPanel')}</a></nav>
+  <div>${t('rights')}</div><div class="muted">${t('powered')} · ${t('follow')}: Facebook · X · WhatsApp</div></footer>`;
+const shell = (act, inner) => header(act) + `<main class="wrap">${inner}</main>` + footer;
+
+const views = {
+  home: ({date}) => {
+    const n = EDS[date].n, isToday = date === TODAY;
+    return shell('home', `<section class="hero3">
+      <div><div class="kick">${isToday ? t('today') : t('daily')}</div><h2>${fmt(date, true)}</h2><p class="muted">${n} ${t('pages')} · ${Core.head(date, 1)}</p>
+        <a class="btn btn-primary" href="#/edition/${date}/page/1">${ic('book')} ${t('readToday')}</a>
+        <p><button class="btn" id="dp" aria-expanded="false">${ic('cal', 18)} ${t('pickDate')}</button></p><div class="pop" id="pop" hidden></div></div>
+      <a class="cover" href="#/edition/${date}/page/1"><img src="${pageSrc(date, 1)}" alt="${title(date, 1)}"></a>
+      <div><div class="kick">${t('latest')}</div><ul class="list">${Core.lastDays(30).filter(d => EDS[d]).slice(0, 7).map(d => `<li><a href="#/home/${d}">${fmt(d)}</a></li>`).join('')}</ul></div></section>
+      <h2 class="rule">${t('allPages')} — ${fmt(date)}</h2>
+      <div class="grid3">${[...Array(n)].map((_, i) => `<a href="#/edition/${date}/page/${i + 1}"><img loading="lazy" src="${pageSrc(date, i + 1)}" alt="${title(date, i + 1)}"><div class="sub"><b>${t('page')} ${i + 1}</b></div></a>`).join('')}</div>`);
+  },
+  viewer: ({date, page}) => `<div class="vhead" style="--hdr:56px"><h1>${t('site')}</h1><span>${title(date, page)}</span><a href="#/home/${date}">${t('back')}</a>${tools}</div><div id="vw"></div>`,
+  archive: () => shell('archive', `<h2 class="rule" style="margin-top:0">${t('archives')}</h2><div id="ar"></div>`),
+  static: ({slug}) => shell(slug ? 'page/' + slug : '', Core.staticHTML(slug)),
+  style: () => shell('', Core.styleGuide({name: 'A · Classic Broadsheet', icons: 'Lucide outline, 1.5px stroke, square caps feel',
+    colors: [['Paper', '#F6F1E7'], ['Ink', '#1C1A17'], ['Masthead red', '#8B1E1E'], ['Card', '#FBF8F1'], ['Viewer backdrop', '#3B3B3B'], ['Admin slate', '#243B53'], ['Admin accent', '#3E5C76'], ['Muted', '#5D574D']],
+    fonts: [['Telugu headings — Noto Serif Telugu 900', 'Noto Serif Telugu', 'విశ్వంభర — నేటి సంచిక'], ['English headings — Playfair Display 900', 'Playfair Display', 'Vishvambhara — Today\'s Edition'], ['Body — Noto Serif Telugu / Source Serif 4, line-height 1.85 (te) / 1.7 (en)', 'Source Serif 4,Noto Serif Telugu', 'ముఖ్యమంత్రి కీలక ప్రకటన · Chief Minister makes key announcement'], ['Admin — Noto Sans Telugu', 'Noto Sans Telugu', 'డాష్‌బోర్డ్ · Dashboard']],
+    spacing: [4, 8, 12, 16, 24, 32, 48], notes: 'Square corners, 1px ink rules, double rule under masthead, offset hard shadow on the cover. Buttons: solid red primary, ink-outlined secondary. Cards: paper tone with 1px ink border.'})),
+  admin: () => {
+    const wk = Core.lastDays(7), A = Core.Admin, st = A.status(TODAY);
+    return `<div class="adm">${admBar('admin')}<main>
+      <div class="kpis"><div class="panel"><small>${t('todayStatus')}</small><strong>${A.chip(st)}</strong></div>
+        <div class="panel"><small>${t('views')}</small><strong>${A.stats.views.toLocaleString()}</strong></div>
+        <div class="panel"><small>${t('downloads')}</small><strong>${A.stats.downloads.toLocaleString()}</strong></div>
+        <div class="panel"><small>${t('clips')}</small><strong>${A.stats.clips}</strong></div></div>
+      <div class="two"><div>
+        <div class="panel"><h2>${t('last7')}</h2><table><thead><tr><th>${t('date')}</th><th>${t('status')}</th><th>${t('pages')}</th><th>${t('actions')}</th></tr></thead><tbody>
+        ${[...ADM.map(a => a.d), ...wk].map(d => { const s = A.status(d); return `<tr><td>${fmt(d)}</td><td>${A.chip(s)}</td><td>${s === 'none' ? '—' : countOf(d)}</td><td>${s === 'none' ? `<a href="#/admin">${t('upload')}</a>` : `<a href="#/admin/review/${d}">${t('review')}</a>`}</td></tr>`; }).join('')}</tbody></table></div>
+        <div class="panel"><h2>${t('audit')}</h2>${A.auditHTML(5)}</div></div>
+      <div><div class="panel"><h2>${t('upload')}</h2><div id="up"></div></div>
+        <div class="panel"><h2>${t('topPages')}</h2><table><tbody>${A.top.map(x => `<tr><td>${t('page')} ${x.p}</td><td>${x.v.toLocaleString()}</td></tr>`).join('')}</tbody></table></div></div></div></main></div>`;
+  },
+  review: ({date}) => `<div class="adm">${admBar('admin')}<main><p><a href="#/admin">← ${t('dashboard')}</a></p><div class="panel" id="rv"></div></main></div>`
+};
+const admBar = a => `<div class="adm-bar"><b>${t('site')} · ${t('adminPanel')}</b><a href="#/admin" aria-current="page">${t('dashboard')}</a><a href="#/admin">${t('editions')}</a><a href="#/admin" data-toast="Users (Super Admin only)">${t('users')}</a><a href="#/admin" data-toast="Settings">${t('settings')}</a><span class="sp"></span><a href="#/home">${t('publicSite')}</a>${tools}</div>`;
+views.viewer.after = p => Core.Viewer.mount($('#vw'), p);
+views.archive.after = () => Core.archive($('#ar'), x => `<a class="ar-row" href="#/edition/${x.date}/page/${x.page}"><img loading="lazy" alt="" src="${pageSrc(x.date, x.page)}"><span><b>${fmt(x.date, true)}</b><br><small class="muted">${t('page')} ${x.page} · ${x.head}</small></span><small>${x.n ? x.n + ' ' + t('pages') : ''}</small></a>`);
+views.home.after = ({date}) => {
+  const b = $('#dp'), pop = $('#pop');
+  b.onclick = () => { pop.hidden = !pop.hidden; b.setAttribute('aria-expanded', !pop.hidden); };
+  Core.Cal.mount(pop, {selected: date, onPick: d => location.hash = '#/home/' + d});
+};
+views.admin.after = () => Core.upload($('#up'));
+views.review.after = p => Core.Review.mount($('#rv'), p);
+Core.start(views);
+</script>
+</body>
+</html>
